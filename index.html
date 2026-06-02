@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai Desert Farm - Smart Irrigation AI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f8;
+}
+
+.header{
+background:#1b5e20;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:80px;
+width:220px;
+height:100%;
+background:#2e7d32;
+padding-top:20px;
+}
+
+.sidebar a{
+display:block;
+padding:15px;
+color:white;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#1b5e20;
+padding-left:25px;
+transition:0.3s;
+}
+
+.main{
+margin-left:240px;
+padding:30px;
+}
+
+.cards{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+width:250px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.section{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.status{
+color:green;
+font-weight:bold;
+}
+
+.chatbox{
+height:150px;
+overflow:auto;
+border:1px solid #ccc;
+padding:10px;
+margin-bottom:10px;
+}
+
+input{
+width:100%;
+padding:10px;
+}
+
+button{
+padding:10px 20px;
+margin-top:10px;
+background:#2e7d32;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+#sensorChart{
+height:300px !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">
+
+<img src="images/logo.png"
+width="50"
+style="vertical-align:middle;">
+
+DesertSense AI
+
+</div>
+
+<div>
+👤 Admin
+
+<button onclick="logout()">
+Logout
+</button>
+</div>
+
+</div>
+
+<div class="sidebar">
+
+<a href="#">🏠 Dashboard</a>
+<a href="#">💧 Smart Irrigation</a>
+<a href="#">🌾 Crop Monitoring</a>
+<a href="#">🦠 Disease Detection AI</a>
+<a href="#">☁ Weather Intelligence</a>
+<a href="#">🤖 AI Assistant</a>
+<a href="#">⚠ Smart Alerts</a>
+<a href="#">📊 Analytics</a>
+<a href="#">📍 Farm Location</a>
+<a href="#">👤 Profile</a>
+
+</div>
+
+<div class="main">
+
+<h1>
+Smart Irrigation Dashboard
+</h1>
+
+<p id="sensorCount">
+Connected Sensors: 15
+</p>
+
+<p style="font-size:18px;color:gray;">
+AI Powered Water Management for Dubai Desert Farms
+</p>
+<div class="section">
+
+<h2>🕒 Dubai Farm Time</h2>
+
+<p id="clock">Loading Time...</p>
+
+</div>
+
+<div class="section">
+
+<h2>🤖 AI System Status</h2>
+
+<p>AI Engine: Active ✅</p>
+<p>Sensor Network: Connected ✅</p>
+<p>Cloud Sync: Online ✅</p>
+
+</div>
+<div class="cards">
+
+<div class="card">
+<h3>Soil Moisture</h3>
+<h1 id="moisture">65%</h1>
+<p class="status">● Sensor Active</p>
+</div>
+
+<div class="card">
+<h3>Temperature</h3>
+<h1 id="temperature">35°C</h1>
+<p class="status">● Sensor Active</p>
+</div>
+
+<div class="card">
+<h3>Water Tank</h3>
+<h1 id="tank">80%</h1>
+<p class="status">● Sensor Active</p>
+</div>
+
+<div class="card">
+<h3>AI Efficiency</h3>
+<h1 id="efficiency">95%</h1>
+<p class="status">● Optimized</p>
+</div>
+
+<div class="section">
+
+<h2>💧 Irrigation Control</h2>
+
+<button onclick="startPump()">
+Start Pump
+</button>
+
+<button onclick="stopPump()">
+Stop Pump
+</button>
+
+<p id="pumpStatus">
+Pump Status: OFF
+</p>
+
+</div>
+
+</div>
+
+<div class="section">
+<h2>🌾 Crop Monitoring</h2>
+<br>
+<p>Tomatoes : Healthy</p>
+<p>Wheat : Healthy</p>
+<p>Lettuce : Healthy</p>
+</div>
+
+<div class="section">
+
+<h2>🦠 Disease Detection</h2>
+
+<input type="file" id="leafImage">
+
+<br><br>
+
+<button onclick="detectDisease()">
+Analyze Leaf
+</button>
+
+<p id="diseaseResult">
+No analysis yet
+</p>
+
+</div>
+
+<div class="section">
+<h2>☁ AI Weather Forecast</h2>
+<br>
+<p id="weatherText">Weather : Sunny</p>
+<p>Humidity : 28%</p>
+<p>Rain Chance : 2%</p>
+</div>
+<div class="section">
+
+<h2>🧠 AI Recommendations</h2>
+
+<p id="waterPrediction">
+Predicted Water Usage: 70 Litres
+</p>
+
+<p id="recommendationText">
+AI is analyzing farm conditions...
+</p>
+
+</div>
+<div class="section">
+<div class="section">
+
+<h2>📍 Farm Location</h2>
+
+<p>Dubai Desert Farm, UAE</p>
+
+<p>GPS Monitoring Active ✅</p>
+
+</div>
+<div class="section">
+
+<h2>🌱 Farm Health Score</h2>
+
+<h1 id="healthScore">100%</h1>
+
+<p id="healthStatus">
+Excellent Farm Condition
+</p>
+
+</div>
+<div class="section">
+
+<h2>👤 Farm Manager Profile</h2>
+
+<p><b>Name:</b> Leo</p>
+<p><b>Role:</b> Farm Manager</p>
+<p><b>Location:</b> Dubai Desert Farm</p>
+<p><b>Status:</b> Online</p>
+
+</div>
+
+<div class="section">
+
+<h2>🤖 AI Assistant</h2>
+
+<div class="chatbox" id="chatbox">
+<p><b>AI:</b> Welcome to Dubai Desert Farm.</p>
+</div>
+
+<input type="text" id="userInput" placeholder="Ask AI something...">
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+</div>
+
+<div class="section">
+
+<h2>⚠ Alerts</h2>
+
+<p id="alertText">
+All Systems Normal
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>🔄 System Sync</h2>
+
+<p id="syncStatus">
+Last Sync: Successful
+</p>
+
+<button onclick="syncData()">
+Sync Now
+</button>
+
+</div>
+
+<div class="section">
+
+<h2>📊 Sensor Analytics</h2>
+
+<div style="height:300px;">
+<canvas id="sensorChart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function logout(){
+
+if(confirm("Are you sure you want to logout?")){
+
+window.location.href = "login.html";
+
+}
+
+}
+
+
+function detectDisease(){
+
+let image =
+document.getElementById("leafImage").files[0];
+
+if(!image){
+alert("Please upload a leaf image");
+return;
+}
+
+let diseases = [
+
+"✅ Healthy Leaf (98% Confidence)",
+
+"🟡 Early Blight (87% Confidence)",
+
+"🟠 Leaf Spot Disease (92% Confidence)",
+
+"🔴 Powdery Mildew (95% Confidence)"
+
+];
+
+let result =
+diseases[Math.floor(Math.random()*diseases.length)];
+
+document.getElementById("diseaseResult").innerHTML =
+"AI Result: " + result;
+
+}
+function sendMessage(){
+
+let input =
+document.getElementById("userInput").value;
+
+if(input=="") return;
+
+let chat =
+document.getElementById("chatbox");
+
+chat.innerHTML +=
+"<p><b>You:</b> "+input+"</p>";
+
+if(input.toLowerCase().includes("water")){
+chat.innerHTML +=
+"<p><b>AI:</b> Soil moisture is sufficient.</p>";
+}
+else if(input.toLowerCase().includes("weather")){
+chat.innerHTML +=
+"<p><b>AI:</b> Today's weather is sunny.</p>";
+}
+else if(input.toLowerCase().includes("temperature")){
+
+chat.innerHTML +=
+"<p><b>AI:</b> Current farm temperature is stable at optimal levels.</p>";
+
+}
+else if(input.toLowerCase().includes("moisture")){
+
+chat.innerHTML +=
+"<p><b>AI:</b> Soil moisture is being monitored continuously.</p>";
+
+}
+else if(input.toLowerCase().includes("tank")){
+
+chat.innerHTML +=
+"<p><b>AI:</b> Water tank levels are sufficient for irrigation.</p>";
+
+}
+else{
+
+chat.innerHTML +=
+"<p><b>AI:</b> Smart Irrigation AI is monitoring all farm systems.</p>";
+
+}
+
+document.getElementById("userInput").value="";
+
+}
+function updateClock(){
+
+let now = new Date();
+
+document.getElementById("clock").innerHTML =
+now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+function startPump(){
+
+document.getElementById("pumpStatus").innerHTML =
+"Pump Status: ON ✅";
+
+}
+
+function stopPump(){
+
+document.getElementById("pumpStatus").innerHTML =
+"Pump Status: OFF ❌";
+
+}
+function syncData(){
+
+document.getElementById("syncStatus").innerHTML =
+"Syncing Data...";
+
+setTimeout(function(){
+
+document.getElementById("syncStatus").innerHTML =
+"Last Sync: Successful ✅";
+
+},2000);
+
+}
+
+const ctx =
+document.getElementById('sensorChart');
+
+let chartData = [65,67,66,68,70];
+
+let sensorChart = new Chart(ctx,{
+type:'line',
+data:{
+labels:['1','2','3','4','5'],
+datasets:[{
+label:'Soil Moisture',
+data:chartData
+}]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false
+}
+});
+
+let weatherList = [
+"Sunny",
+"Cloudy",
+"Rainy"
+];
+
+setInterval(function(){
+
+let moisture =
+Math.floor(Math.random()*20+60);
+
+let temperature =
+Math.floor(Math.random()*8+30);
+
+let tank =
+Math.floor(Math.random()*20+70);
+
+let sensors =
+Math.floor(Math.random()*5+15);
+
+let weather =
+weatherList[
+Math.floor(Math.random()*3)
+];
+
+let waterUsage =
+Math.floor((100 - moisture) * 2);
+
+document.getElementById("moisture").innerHTML =
+moisture + "%";
+
+document.getElementById("temperature").innerHTML =
+temperature + "°C";
+
+document.getElementById("tank").innerHTML =
+tank + "%";
+
+document.getElementById("sensorCount").innerHTML =
+"Connected Sensors: " + sensors;
+chartData.push(moisture);
+
+chartData.shift();
+
+sensorChart.data.datasets[0].data = chartData;
+
+sensorChart.update();
+document.getElementById("weatherText").innerHTML =
+"Weather : " + weather;
+
+document.getElementById("waterPrediction").innerHTML =
+"Predicted Water Usage: " +
+waterUsage +
+" Litres";
+let health = 100;
+
+if(tank < 75){
+health -= 30;
+}
+
+if(moisture < 65){
+health -= 20;
+}
+
+if(weather == "Rainy"){
+health -= 10;
+}
+
+document.getElementById("healthScore").innerHTML =
+health + "%";
+
+if(health >= 90){
+
+document.getElementById("healthStatus").innerHTML =
+"Excellent Farm Condition";
+
+}
+else if(health >= 70){
+
+document.getElementById("healthStatus").innerHTML =
+"Good Farm Condition";
+
+}
+else{
+
+document.getElementById("healthStatus").innerHTML =
+"Needs Attention";
+
+}
+if(tank < 75){
+
+document.getElementById("alertText").innerHTML =
+"🚨 Water Tank Level Critical";
+
+document.getElementById("pumpStatus").innerHTML =
+"Pump Status: OFF ❌";
+
+}
+else if(weather == "Rainy"){
+
+document.getElementById("alertText").innerHTML =
+"🌧 Rain Expected - Irrigation Reduced";
+
+document.getElementById("pumpStatus").innerHTML =
+"Pump Status: OFF ❌";
+
+}
+else if(moisture < 65){
+
+document.getElementById("alertText").innerHTML =
+"⚠ Low Soil Moisture Detected";
+
+document.getElementById("pumpStatus").innerHTML =
+"Pump Status: ON ✅ (AI Activated)";
+
+}
+else{
+
+document.getElementById("alertText").innerHTML =
+"✅ All Systems Normal";
+
+document.getElementById("pumpStatus").innerHTML =
+"Pump Status: OFF ❌";
+
+}
+
+if(moisture < 60 && temperature > 35){
+
+document.getElementById("recommendationText").innerHTML =
+"🤖 AI Decision: Start irrigation immediately";
+
+}
+else if(weather == "Rainy"){
+
+document.getElementById("recommendationText").innerHTML =
+"🤖 AI Decision: Stop irrigation and save water";
+
+}
+else if(tank < 75){
+
+document.getElementById("recommendationText").innerHTML =
+"🤖 AI Decision: Refill water tank";
+
+}
+else{
+
+document.getElementById("recommendationText").innerHTML =
+"🤖 AI Decision: Farm conditions are optimal";
+
+}
+
+document.getElementById("efficiency").innerHTML =
+Math.floor(Math.random()*5+95) + "%";
+},3000);
+
+</script>
+
+<footer style="
+text-align:center;
+padding:20px;
+margin-top:20px;
+background:#1b5e20;
+color:white;
+">
+
+Smart Irrigation AI System v2.0 © 2026
+Dubai Desert Farm
+Powered by DesertSense AI
+
+</footer>
+
+</body>
+</html>

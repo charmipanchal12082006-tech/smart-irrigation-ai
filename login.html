@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai Desert Farm Login</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#f4f6f8;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.login-box{
+background:white;
+padding:30px;
+width:350px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h1{
+color:#1b5e20;
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:95%;
+padding:12px;
+background:#1b5e20;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#2e7d32;
+}
+
+#message{
+color:red;
+margin-top:15px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>🌱 Dubai Desert Farm</h1>
+
+<input
+type="text"
+id="username"
+placeholder="Username"
+>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+>
+
+<button onclick="login()">
+Login
+</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+function login(){
+
+let user =
+document.getElementById("username").value.trim();
+
+let pass =
+document.getElementById("password").value.trim();
+
+if(user === "admin" && pass === "1234"){
+
+window.location.href = "index.html";
+
+}
+else{
+
+document.getElementById("message").innerHTML =
+"❌ Invalid Username or Password";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
